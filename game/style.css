@@ -1,0 +1,31 @@
+/* Ashgrove Banner — page shell: dark grove backdrop, board centred,
+   canvas scales to the window while keeping its 1280x800 layout. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  background: radial-gradient(1200px 700px at 50% 30%, #2e3b26 0%, #171208 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+#stage { position: relative; padding: 10px; }
+#game {
+  display: block;
+  width: min(98vw, calc(98vh * 1.6));
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .65);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#fallback {
+  position: absolute;
+  inset: auto 24px 18px 24px;
+  color: #f3e6c8;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+}
