@@ -1,9 +1,11 @@
 // Ashgrove Banner — deterministic screenshot staging (?shot=cover|preview
-// |enemy|victory&seed=1). Each scene is a real mid-battle state of the
+// |enemy|court|victory&seed=1). Each scene is a real mid-battle state of the
 // game's own rules: positions, HP, log lines and previews all come from
 // the same code a player uses, arranged so the judge can read the game.
 
 import { previewStrike } from './combat.js';
+import { MAPS } from './board.js';
+import { squadForMap, initiativeOrder } from './units.js';
 
 function place(state, name, x, y, hp) {
   const u = state.units.find(v => v.name === name);
@@ -94,6 +96,40 @@ export function stageShot(state, shot, helpers) {
       { text: 'Harg lumbers up, hunting the wounded Odric.', color: '#ff9a7a' },
       { text: 'Vex attacks Ysolde: miss — ashwood cover! (60%)', color: '#9ad1ff' },
     );
+  } else if (shot === 'court') {
+    // Map 2 mid-battle: the wardens have forced the bridge road and
+    // Odric faces Captain Vorn in the ruins, Shield Bash armed.
+    state.mapIndex = 1;
+    state.map = MAPS[1];
+    state.units = squadForMap(1);
+    state.order = initiativeOrder(state.units);
+    state.round = 4;
+    place(state, 'Odric', 6, 4, 21);
+    place(state, 'Wren', 5, 3, 12);
+    place(state, 'Sella', 4, 4, 18);
+    place(state, 'Ysolde', 3, 4, 13);
+    place(state, 'Bram', 4, 5, 16);
+    place(state, 'Captain Vorn', 7, 4, 29);
+    place(state, 'Soot', 8, 3, 8);
+    place(state, 'Vex', 9, 4, 13);
+    place(state, 'Mire', 8, 5, 11);
+    place(state, 'Grath', 7, 6, 14);
+    place(state, 'Harg', 9, 6, 22);
+    place(state, 'Koll', 10, 5, 16);
+    const odric = setCurrent(state, 'Odric');
+    state.abilityArmed = true;
+    helpers.refreshOverlays();
+    const vorn = state.units.find(u => u.name === 'Captain Vorn');
+    state.preview = previewStrike(state.map, odric, vorn, true);
+    state.cursor = { x: vorn.x, y: vorn.y };
+    state.floaters = [{ x: 8, y: 3, text: '-6', color: '#ffd76a', life: 0.85, big: true }];
+    state.log = [
+      { text: 'Map 2 · The Sunken Court — break the husk court.', color: '#ffd76a' },
+      { text: 'Sella pierces Soot through the ashwood for 8', color: '#ffe9a8' },
+      { text: 'Vex attacks Wren: miss — ashwood cover! (60%)', color: '#9ad1ff' },
+      { text: 'Bram mends Odric +9', color: '#8fe388' },
+      { text: 'Captain Vorn holds the ruin road. Stun him first.', color: '#ff9a7a' },
+    ];
   } else if (shot === 'victory') {
     midBattle(state);
     for (const u of state.units) if (u.side === 'enemy') { u.hp = 0; u.alive = false; }
