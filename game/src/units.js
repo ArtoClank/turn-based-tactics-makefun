@@ -29,7 +29,9 @@ export const CLASSES = {
     ability: '—', abilityText: '', color: '#5c4a7a', trim: '#c9a7ff', icon: 'orb' },
   runner: { label: 'Soot Runner', hp: 14, move: 6, rangeMin: 1, rangeMax: 1, dmg: 5, speed: 8,
     ability: '—', abilityText: '', color: '#7a5a3a', trim: '#ffe9a8', icon: 'dagger' },
-  captain: { label: 'Husk Captain', hp: 30, move: 4, rangeMin: 1, rangeMax: 1, dmg: 9, speed: 6,
+  // The Sunken Court's anchor: play-tested tougher than any Map 1 husk,
+  // so Map 2 is the harder fight even before his extra husk counts.
+  captain: { label: 'Husk Captain', hp: 36, move: 4, rangeMin: 1, rangeMax: 1, dmg: 10, speed: 6,
     ability: '—', abilityText: '', color: '#4a2e3a', trim: '#ff4a6a', icon: 'shield' },
 };
 
